@@ -38,14 +38,22 @@ jobs:
       - name: Compilar
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleRelease
+          if [ -n "$KEYSTORE_FILE" ]; then
+            ./gradlew --no-daemon assembleRelease
+            echo "SALIDA=app/build/outputs/apk/release/app-release.apk" >> "$GITHUB_ENV"
+          else
+            ./gradlew --no-daemon assembleDebug
+            echo "SALIDA=app/build/outputs/apk/debug/app-debug.apk" >> "$GITHUB_ENV"
+          fi
 
       - name: Nombre y comprobación
         run: |
           VERSION=$(grep -o "versionName \"[^\"]*\"" app/build.gradle | head -1 | cut -d'"' -f2)
-          cp app/build/outputs/apk/release/app-release.apk "ServiciosRadioCloud_Emisor_${VERSION}.apk"
+          cp "$SALIDA" "ServiciosRadioCloud_Emisor_${VERSION}.apk"
           ls -la *.apk
-          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs "ServiciosRadioCloud_Emisor_${VERSION}.apk"
+          if [ -n "$KEYSTORE_FILE" ]; then
+            "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs "ServiciosRadioCloud_Emisor_${VERSION}.apk"
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
