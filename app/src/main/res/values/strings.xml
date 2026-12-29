@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Servicios de Radio Cloud</string>
+    <string name="canal">Emisión en la nube</string>
+    <string name="seccion_emisor">Emisor</string>
+    <string name="seccion_receptor">Receptor</string>
+    <string name="seccion_ajustes">Ajustes de conexión</string>
+    <string name="emitir">Emitir</string>
+    <string name="parar_emision">Parar emisión</string>
+    <string name="escuchar">Escuchar</string>
+    <string name="parar_escucha">Dejar de escuchar</string>
+    <string name="silenciar_microfono">Silenciar micrófono</string>
+    <string name="silenciar_sonido">Silenciar sonido</string>
+    <string name="sin_conectar">Sin conectar</string>
+    <string name="guardar">Guardar ajustes</string>
+    <string name="servidor">Servidor</string>
+    <string name="servidor_ejemplo">pruebas.serviciosderadio.com</string>
+    <string name="puerto">Puerto</string>
+    <string name="emisora">Código de emisora</string>
+    <string name="usuario">Usuario (si lo hay)</string>
+    <string name="clave">Clave</string>
+    <string name="escuchar_emisora">Emisora que quiero escuchar (si se deja vacío, la misma)</string>
+    <string name="guardado">Ajustes guardados</string>
+    <string name="faltan_datos">Faltan el código de emisora o la clave</string>
+    <string name="permiso_microfono">Sin permiso para el micrófono no se puede emitir</string>
+</resources>
