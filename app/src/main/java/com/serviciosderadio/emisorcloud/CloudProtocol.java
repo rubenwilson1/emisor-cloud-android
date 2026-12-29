@@ -124,6 +124,30 @@ final class CloudProtocol {
         return frame;
     }
 
+
+    /**
+     * El reto del servidor: normalmente llega como 32 caracteres hexadecimales
+     * en texto y se firma ese texto tal cual. Si llegara en binario, se pasa a
+     * hexadecimal, que es lo que hacía el emisor de Windows.
+     */
+    static String serverNonce(byte[] payload) {
+        if (payload.length >= 32) {
+            boolean text = true;
+            for (int i = 0; i < 32; i++) {
+                char c = (char) (payload[i] & 0xFF);
+                boolean hex = (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F');
+                if (!hex) {
+                    text = false;
+                    break;
+                }
+            }
+            if (text) {
+                return new String(payload, 0, 32, java.nio.charset.StandardCharsets.US_ASCII);
+            }
+        }
+        return hex(payload, 0, Math.min(16, payload.length));
+    }
+
     static String nonceHex() {
         byte[] raw = new byte[16];
         new SecureRandom().nextBytes(raw);
@@ -200,7 +224,7 @@ final class CloudProtocol {
         if (frame.kind != CHALLENGE || frame.payload.length < 16) {
             throw new IOException("El servidor no envió el reto esperado");
         }
-        String serverNonce = hex(frame.payload, 0, 16);
+        String serverNonce = serverNonce(frame.payload);
         byte[] digest = hmacSha256(key, authMessage(station, user, nonce, serverNonce));
         writeFrame(out, ssl, AUTH, 0, 0, digest);
 
