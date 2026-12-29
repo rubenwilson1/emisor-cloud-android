@@ -5,7 +5,10 @@ import android.app.Activity;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.Build;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
@@ -32,6 +35,8 @@ public final class MainActivity extends Activity implements CloudEngine.Ui {
     private Button botonEscuchar;
     private CheckBox silenciarMicrofono;
     private CheckBox silenciarSonido;
+    private TextView avisoActualizacion;
+    private Button botonActualizar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,6 +56,8 @@ public final class MainActivity extends Activity implements CloudEngine.Ui {
         silenciarMicrofono = findViewById(R.id.silenciarMicrofono);
         silenciarSonido = findViewById(R.id.silenciarSonido);
         Button guardar = findViewById(R.id.botonGuardar);
+        avisoActualizacion = findViewById(R.id.avisoActualizacion);
+        botonActualizar = findViewById(R.id.botonActualizar);
 
         cargar();
 
@@ -70,6 +77,20 @@ public final class MainActivity extends Activity implements CloudEngine.Ui {
         });
 
         pedirPermisos();
+        CloudUpdates.check(this, (version, url) -> runOnUiThread(() -> mostrarActualizacion(version, url)));
+    }
+
+    private void mostrarActualizacion(String version, String url) {
+        if (isFinishing()) return;
+        avisoActualizacion.setText(getString(R.string.hay_version_nueva, version));
+        avisoActualizacion.setVisibility(View.VISIBLE);
+        botonActualizar.setVisibility(View.VISIBLE);
+        botonActualizar.setOnClickListener(v -> {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            } catch (RuntimeException ignored) {
+            }
+        });
     }
 
     @Override

@@ -11,6 +11,24 @@
         android:padding="16dp">
 
         <TextView
+            android:id="@+id/avisoActualizacion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/botonActualizar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="8dp"
+            android:text="@string/descargar_version_nueva"
+            android:textSize="18sp"
+            android:visibility="gone" />
+
+        <TextView
             android:id="@+id/tituloEmisor"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

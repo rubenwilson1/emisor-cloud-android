@@ -23,4 +23,6 @@
     <string name="guardado">Ajustes guardados</string>
     <string name="faltan_datos">Faltan el código de emisora o la clave</string>
     <string name="permiso_microfono">Sin permiso para el micrófono no se puede emitir</string>
+    <string name="descargar_version_nueva">Descargar la versión nueva</string>
+    <string name="hay_version_nueva">Hay una versión nueva (%1$s). Se instala encima de esta, sin perder los ajustes.</string>
 </resources>
